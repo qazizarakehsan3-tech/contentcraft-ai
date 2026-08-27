@@ -7,9 +7,12 @@ genai.configure(api_key=API_KEY)
 model = genai.GenerativeModel("gemini-3.5-flash")
 
 def generate_content(content_type, user_prompt):
-    full_prompt = f"Write a professional {content_type} based on this request: {user_prompt}"
-    response = model.generate_content(full_prompt)
-    return response.text
+    try:
+        full_prompt = f"Write a professional {content_type} based on this request: {user_prompt}"
+        response = model.generate_content(full_prompt)
+        return response.text
+    except Exception as e:
+        return f"ERROR DETAILS: {str(e)}"
 
 with gr.Blocks(title="ContentCraft AI") as app:
     gr.Markdown("# ✨ ContentCraft AI")
